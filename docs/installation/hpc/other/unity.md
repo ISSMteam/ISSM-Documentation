@@ -32,10 +32,13 @@ or log out and log back in to apply this change.
 ## Installing ISSM on {{ page.machine_name }}
 Clone the [ISSM source code repository on GitHub](https://github.com/ISSMteam/ISSM){:target="_blank"}. You do not need to install any external packages.
 
-Follow the [detailed instructions for compiling ISSM on Linux](../../linux), and use the following configuration script (adapt to your needs),
+Follow the [detailed instructions for compiling ISSM on Linux](../../linux). If the `autoreconf -ivf` command does not work (complains about `Device or resource busy`), run this command instead:
+```sh
+export TMPDIR=/tmp && autoreconf -ivf
+```
+and then use the following configuration script (adapt to your needs),
 ```sh
 #!/bin/sh
-
 export CXXFLAGS="-g -O3 -std=c++11 -fno-fast-math"
 
 ./configure \
