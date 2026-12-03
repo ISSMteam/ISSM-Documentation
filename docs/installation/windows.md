@@ -71,7 +71,7 @@ until the resulting output is,
 ```
 - Install necessary packages with,
 ```sh
-pacman -S --needed base-devel git openssh python python-setuptools subversion unzip mingw-w64-ucrt-x86_64-autotools mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-gcc-fortran mingw-w64-ucrt-x86_64-msmpi mingw-w64-ucrt-x86_64-toolchain
+pacman -S --needed base-devel bc git libtool make openssh python python-setuptools subversion unzip mingw-w64-ucrt-x86_64-autotools mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-gcc-fortran mingw-w64-ucrt-x86_64-msmpi mingw-w64-ucrt-x86_64-toolchain
 ```
 entering "Y" or simply hitting the return key as needed
 - (Optional) Install Vim text editor with,
@@ -118,25 +118,25 @@ where `<MATLAB_VER>` is the version of MATLAB that you have installed (e.g. "{{ 
 
 ## Installing the Microsoft Distribution of MS-MPI
 - Navigate to <a href="https://www.microsoft.com/en-us/download" target="_blank">the 'Microsoft Download Center' webpage</a>
-- Search for "Microsoft MPI <MSMPI_VER>", where `<MSMPI_VER>` matches the version of the MS-MPI compilers that you installed via `pacman` (see 'Important' callout below)
+- Search for "MPI <MSMPI_VER>", where `<MSMPI_VER>` matches the version of the MS-MPI compilers that you installed via `pacman` (see 'Important' callout below)
 
 {: .highlight-title }
 > Important
 >
 > The version of the MS-MPI runtime and SDK that you download from Microsoft must agree with the version of the MS-MPI compilers that you installed via `pacman`. For example, if running,
 ```sh
-pacman -Qi ucrt-w64-x86_64-msmpi
+pacman -Qi mingw-w64-ucrt-x86_64-msmpi
 ```
-shows,
+showed,
 ```sh
-Version         : 10.1.1-23
+Version         : 10.1.1-27
 ```
-then the correct Microsoft distribution to download is version 10.1.1 (`23` is the MSYS2 build/package revision).
+then the correct Microsoft distribution to download is version 10.1.1 (`27` is the MSYS2 build/package revision).
 
-- Click the 'Download' button
-- Make sure both boxes are checked, then click the 'Download' button
-- When the download completes, run each installer
-- Follow the prompts, using the default installation directories
+- Click the 'Download' button.
+- Only check the box for `msmpisetup.exe`, then click the 'Download' button.
+- When the download completes, run the installer.
+- Follow the prompts, using the default installation directory.
 
 ## (Optional) Fork the ISSM Source Code Repository
 - If you will be contributing to ISSM' development, create a fork of <a href="https://github.com/ISSMteam/ISSM" target="_blank">the ISSM source code repository on GitHub</a>.
@@ -282,7 +282,7 @@ SendEnv MSYSTEM
 ```
 to the file (you can add `MSYSTEM` to the list of environment variables if `SendEnv` already exists), then save out the changes. You can now prefix your SSH commands like,
 ```sh
-MSYSTEM=MINGW64 ssh [...]
+MSYSTEM=UCRT64 ssh [...]
 ```
 in order to log in to the MSYS2 UCRT 64-bit shell (other possible values are MSYS2 and MINGW32).
 - If an attempted SSH connection from a remote machine stalls out or is denied, it may be the case that you are running Windows Defender Firewall and need to open port 22. To do so,
@@ -307,3 +307,16 @@ cygrunsrv -R msys2_sshd
 Sources:
 - <a href="https://www.msys2.org/wiki/Setting-up-SSHd" target="_blank">MSYS2 'Setting up SSHd' webpage</a>
 - <a href="https://gist.github.com/samhocevar/00eec26d9e9988d080ac" target="_blank">Sam Hocevar's GitHub Gist page on setting up SSHd under MSYS2</a>
+
+## Troubleshooting
+- If you are having trouble configuring and/or compiling an external package or ISSM itself and suspect one or more `pacman`-installed packages are the issue, you can download archived versions of [MSYS2 packages](https://repo.msys2.org/x86_64){:target="_blank"} or [MinGW UCRT](https://repo.msys2.org/mingw/ucrt64){:target="_blank"}.
+    - You may be able to install packages directly with,
+      ```sh
+      pacman -U https://repo.msys2.org/<PATH_TO_PKG>
+      ```
+    - Otherwise, download the package to disk, then install it with,
+      ```sh
+      pacman -U <PATH_TO_PKG_ON_DISK>
+      ```
+- In each case, make sure to use a `.pkg.tar.zst` file.
+- Note that you may have to first remove the exiting version of a package that you are trying to downgrade.
