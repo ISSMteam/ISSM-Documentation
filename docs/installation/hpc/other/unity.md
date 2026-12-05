@@ -53,3 +53,12 @@ export CXXFLAGS="-g -O3 -std=c++11 -fno-fast-math"
     --with-metis-dir="${METIS_SPACK_ROOT}" \
     --with-parmetis-dir="${PARMETIS_SPACK_ROOT}" \
 ```
+
+## Extra disk space on Unity
+If the Unity `home/`,`work/` directories do not have enough space, you may create a temporary `scratch/` directory (which will be created for a maximum of 30 days, maximum 15 TB storage space). You should run the following command (to create an execution directory in scratch for 30 days):
+```
+~$ ws_allocate execution 30
+```
+Running this command will return the path to your temporary `scratch` directory, which you should add to your `unity_settings.m`. More documentation can be found [here](https://docs.unity.rc.umass.edu/documentation/managing-files/hpc-workspace/).
+
+
