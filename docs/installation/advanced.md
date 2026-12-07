@@ -25,17 +25,34 @@ This will make several additional fields available for inspecting program state 
 
 We can debug crashes during the solve phase by installing Valgrind using the appropriate installation script available at `${ISSM_DIR}/externalpackages/valgrind`.
 
-See the 
-<a href="../wiki/debugging" target="_top">'Debugging' section</a>
-for more info.
+See [the 'Debugging' section](../wiki/debugging) for more info.
 
 ## Dakota
 
-The <a href="https://dakota.sandia.gov/" target="_blank">Dakota project</a> delivers both state-of-the-art research and robust, usable software for optimization and UQ. Broadly, the Dakota software’s advanced parametric analyses enable design exploration, model calibration, risk analysis, and quantification of margins and uncertainty with computational models.
+The <a href="https://dakota.sandia.gov/" target="_blank">Dakota project</a> delivers both state-of-the-art research and robust, usable software for optimization and UQ. Broadly, the Dakota software’ advanced parametric analyses enable design exploration, model calibration, risk analysis, and quantification of margins and uncertainty with computational models.
+
+Note that some of the following steps assume, as in the basic ISSM installation instructions, that you are using UV for Python and package management. Adapt them as needed for your Python installation and package management solution.
+
+The Dakota DI/library-mode Python interface requires Pydantic, which can be installed with,
+```sh
+. ~/.venv/ISSM/bin/activate
+uv pip install pydantic
+```
+Otherwise, you can disable this module by passing `-DDAKOTA_PYTHON_STUDY=OFF` to `cmake`.
+
+If you want to build the documentation for Dakota, you will need to install Sphinx with,
+```sh
+. ~/.venv/ISSM/bin/activate
+uv pip install sphinx
+```
+and Doxygen via a package manager such as Homebrew. Otherwise, you can disable building of the documentation by passing `-DENABLE_DAKOTA_DOCS=FALSE` to `cmake`.
+
+
+The Java Runtime is also required, which is included in Java SDK distributions. Adoptium provides [the Eclipse Temurin JDK](https://adoptium.net/temurin/releases){:target="_blank"} for all major platforms.
 
 Dakota can be enabled by compiling and installing the following additional external packages,
 
-#### Linux
+### Linux
 
 ```sh
 gsl       install.sh
@@ -44,7 +61,7 @@ dakota    install-6.2-linux.sh
 chaco     install-linux.sh
 ```
 
-#### macOS
+### macOS
 
 ```sh
 gsl       install.sh
@@ -64,7 +81,7 @@ and making the following additions to the ISSM configuration, reconfiguring, and
 
 Capabilities for modelling solid Earth processes can be enabled by compiling and installing the following additional external packages,
 
-#### Linux
+### Linux
 ```sh
 curl      install-7-mac.sh
 hdf5      install-1.sh
@@ -76,7 +93,7 @@ gmt       install-6-mac.sh
 gmsh      install-4-mac.sh
 ```
 
-#### macOS
+### macOS
 ```sh
 curl      install-7-linux.sh
 hdf5      install-1.sh

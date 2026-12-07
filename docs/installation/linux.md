@@ -67,55 +67,17 @@ sudo ln -s /usr/lib/x86_64-linux-gnu/libstdc++.so.6 /usr/lib/x86_64-linux-gnu/li
 ## Scripting Interfaces
 Follow the instructions for setting up the interface that you wish to use with ISSM.
 
-### MATLAB Interface
+## Scripting Interfaces
+Follow the instructions for setting up the interface that you wish to use with ISSM.
+
+<div class="issm-api-tabs">
+<div class="tab" data-api="matlab" markdown="1">
 Download and install the desired version of MATLAB from the <a href="https://www.mathworks.com" target="_blank">MathWorks website</a>. Make sure to install the optional 'Mapping Toolbox'.
-
-<i id="linux-python-interface"></i>
-### Python Interface
-**NOTE**: There are various methods for installing the required packages. The following is our suggestion.
-
-Install Python 3 with,
-```sh
-sudo apt install python3-minimal
-```
-Install required Python 3 header files with,
-```sh
-sudo apt install python3-dev
-```
-Install `venv` module with,
-```sh
-sudo apt install python3-venv
-```
-Install pip with,
-```sh
-sudo apt install python3-pip
-```
-Create a Python virtual environment for ISSM and activate it with,
-```sh
-mkdir ${HOME}/.venv
-python3 -m venv ${HOME}/.venv/ISSM
-source ${HOME}/.venv/ISSM/bin/activate
-```
-
-{: .highlight-title }
-> Important
->
-> - You can create your virtual environment anywhere on disk that you have permission to write to.
-> - You will have to activate this virtual environment for each session that you want to run ISSM in. Alternatively, you can add the activation command to your shell configuration file.
-
-Then, use pip to install NumPy, SciPy, and dependencies,
-```sh
-pip install matplotlib netcdf4 nose numpy pyshp scipy setuptools wheel
-```
-
-Alternatively, copy and paste the following to achieve all of the above,
-```sh
-sudo apt install python3-dev python3-minimal python3-pip python3-venv
-mkdir ${HOME}/.venv
-python3 -m venv ${HOME}/.venv/ISSM
-source ${HOME}/.venv/ISSM/bin/activate
-pip install matplotlib netcdf4 nose numpy pyshp scipy setuptools wheel
-```
+</div>
+<div class="tab" data-api="python" markdown="1">
+{% include python_installation.md %}
+</div>
+</div>
 
 ## External Packages
 The following packages and installation scripts are recommended for a basic installation of ISSM on Linux,

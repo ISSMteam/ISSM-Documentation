@@ -71,7 +71,7 @@ until the resulting output is,
 ```
 - Install necessary packages with,
 ```sh
-pacman -S --needed base-devel bc git libtool make openssh python python-setuptools subversion unzip mingw-w64-ucrt-x86_64-autotools mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-gcc-fortran mingw-w64-ucrt-x86_64-msmpi mingw-w64-ucrt-x86_64-toolchain
+pacman -S --needed base-devel bc git libtool make openssh python python-setuptools subversion unzip mingw-w64-ucrt-x86_64-autotools mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-gcc-fortran mingw-w64-ucrt-x86_64-msmpi mingw-w64-ucrt-x86_64-ntldd mingw-w64-ucrt-x86_64-toolchain
 ```
 entering "Y" or simply hitting the return key as needed
 - (Optional) Install Vim text editor with,

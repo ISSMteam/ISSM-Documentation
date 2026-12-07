@@ -79,26 +79,7 @@ Follow the instructions for setting up the interface that you wish to use with I
 Download and install the desired version of MATLAB from the <a href="https://www.mathworks.com" target="_blank">MathWorks website</a>. Make sure to install the optional 'Mapping Toolbox'.
 </div>
 <div class="tab" data-api="python" markdown="1">
-There are various methods for installing the required packages. The following is our suggestion:
-
-- Create a Python virtual environment for ISSM and activate it with,
-```sh
-mkdir ${HOME}/.venv
-python3 -m venv ${HOME}/.venv/ISSM
-source ${HOME}/.venv/ISSM/bin/activate
-```
-You can create your virtual environment anywhere on disk that you have permission to write to. You will have to activate this virtual environment for each session that you want to run ISSM in. Alternatively, you can add the activation command to your shell configuration file.
-- Then, use pip to install NumPy, SciPy, and dependencies,
-```sh
-pip install matplotlib netcdf4 nose numpy pyshp scipy setuptools wheel
-```
-- Alternatively, copy and paste the following to achieve all of the above,
-```sh
-mkdir ${HOME}/.venv
-python3 -m venv ${HOME}/.venv/ISSM
-source ${HOME}/.venv/ISSM/bin/activate
-pip install matplotlib netcdf4 nose numpy pyshp scipy setuptools wheel
-```
+{% include ssh_public_key_authentication.md %}
 </div>
 </div>
 
